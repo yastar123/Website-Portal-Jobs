@@ -1,0 +1,51 @@
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { LucideIcon } from 'lucide-react';
+
+interface StatsCardProps {
+  title: string;
+  value: string | number;
+  description?: string;
+  icon: LucideIcon;
+  trend?: {
+    value: string;
+    isPositive: boolean;
+  };
+  className?: string;
+}
+
+const StatsCard: React.FC<StatsCardProps> = ({
+  title,
+  value,
+  description,
+  icon: Icon,
+  trend,
+  className = ''
+}) => {
+  return (
+    <Card className={`transition-all duration-300 hover:shadow-elegant ${className}`}>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground">
+          {title}
+        </CardTitle>
+        <Icon className="h-5 w-5 text-muted-foreground" />
+      </CardHeader>
+      <CardContent>
+        <div className="text-2xl font-bold text-foreground">{value}</div>
+        <div className="flex items-center justify-between mt-1">
+          {description && (
+            <p className="text-xs text-muted-foreground">{description}</p>
+          )}
+          {trend && (
+            <p className={`text-xs font-medium ${
+              trend.isPositive ? 'text-success' : 'text-destructive'
+            }`}>
+              {trend.isPositive ? '↗' : '↘'} {trend.value}
+            </p>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default StatsCard;
